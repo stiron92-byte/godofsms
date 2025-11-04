@@ -1,0 +1,10 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# 각 서브 디렉토리에 자체 .gitignore가 있으므로 여기서는 최소한만
+
