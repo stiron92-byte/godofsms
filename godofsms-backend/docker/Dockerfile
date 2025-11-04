@@ -22,7 +22,7 @@ COPY static/ ./static/
 COPY scripts/ ./scripts/
 
 # 스크립트 실행 권한 부여
-RUN chmod +x ./scripts/*.sh
+RUN chmod +x ./scripts/*.sh ./scripts/*.py
 
 # 비루트 사용자 생성
 RUN useradd --create-home --shell /bin/bash app \

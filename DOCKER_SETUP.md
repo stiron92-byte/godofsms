@@ -114,7 +114,19 @@ docker-compose exec db psql -U godofsms -d godofsms
 
 ## 📝 주의사항
 
-1. **초기 데이터**: 데이터베이스는 Alembic 마이그레이션을 통해 자동으로 초기화됩니다. 초기 데이터가 필요한 경우 마이그레이션 스크립트에 추가하거나 별도의 seed 스크립트를 실행하세요.
+1. **초기 데이터**: 
+   - `scripts/init_data.sql` 파일이 있으면 자동으로 로드됩니다 (우선순위 높음)
+   - `init_data.sql`이 없으면 `scripts/seed_data.py`가 실행됩니다 (fallback)
+   - 이미 데이터가 있는 경우 초기 데이터 로드는 스킵됩니다
+   
+   **로컬 DB 덤프 생성 방법:**
+   ```bash
+   cd godofsms-backend
+   export DATABASE_URL="postgresql://user:password@localhost:5432/godofsms"
+   ./scripts/dump_local_db.sh
+   ```
+   
+   자세한 내용은 `README_DB_DUMP.md`를 참고하세요.
 
 2. **환경 변수**: `.env` 파일을 사용하여 환경 변수를 설정할 수 있습니다. 기본값은 `env.example`을 참고하세요.
 
