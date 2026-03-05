@@ -6,5 +6,30 @@ Thumbs.db
 .vscode/
 .idea/
 
-# 각 서브 디렉토리에 자체 .gitignore가 있으므로 여기서는 최소한만
+# Environment variables (all .env files)
+**/.env
+**/.env.*
+!**/.env.example.template
 
+# Certificates & Keys
+*.pem
+*.key
+*.p12
+*.keystore
+*.jks
+
+# Firebase / Google Cloud credentials
+**/GoogleService-Info.plist
+**/google-services.json
+**/firebase-config.json
+*firebase-adminsdk*.json
+
+# Docker Compose with hardcoded secrets
+**/docker-compose.yml
+**/docker-compose.*.yml
+!docker-compose.example.yml
+
+# Large dependency directories
+**/node_modules/
+**/Pods/
+**/vendor/bundle/
